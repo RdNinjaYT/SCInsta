@@ -64,7 +64,9 @@
     this.level = 1;
     this.score = 0;
     this.lives = 3;
-    this.best = parseInt(localStorage.getItem('legalRushHighScore') || '0', 10) || 0;
+    try {
+      this.best = parseInt(localStorage.getItem('legalRushHighScore') || '0', 10) || 0;
+    } catch (e) { this.best = 0; } // storage can be blocked in sandboxed embeds
 
     this.root = new THREE.Group();
     scene.add(this.root);
