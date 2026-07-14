@@ -1,0 +1,214 @@
+/* Legal Rush — Lawyer Frogger styles */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1a2233;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+#game-container,
+#game-container canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  display: block;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+
+#hud {
+  position: fixed;
+  top: max(env(safe-area-inset-top, 0px), 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: clamp(10px, 4vw, 40px);
+  padding: clamp(6px, 1.2vh, 10px) clamp(14px, 4vw, 32px);
+  background: rgba(20, 28, 48, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: #fff;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  text-align: center;
+}
+
+.hud-label {
+  font-size: clamp(9px, 1.4vh, 12px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9fd0ff;
+}
+
+.hud-value {
+  font-size: clamp(16px, 2.8vh, 26px);
+  font-weight: bold;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+#lives {
+  position: fixed;
+  top: max(env(safe-area-inset-top, 0px), 8px);
+  left: max(env(safe-area-inset-left, 0px), 10px);
+  font-size: clamp(18px, 3vh, 28px);
+  z-index: 10;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+  letter-spacing: 2px;
+}
+
+#mute-btn {
+  position: fixed;
+  top: max(env(safe-area-inset-top, 0px), 8px);
+  right: max(env(safe-area-inset-right, 0px), 10px);
+  z-index: 11;
+  font-size: clamp(16px, 2.6vh, 24px);
+  width: clamp(38px, 6vh, 50px);
+  height: clamp(38px, 6vh, 50px);
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(20, 28, 48, 0.72);
+  cursor: pointer;
+  color: #fff;
+}
+#mute-btn:active { transform: scale(0.92); }
+
+/* ---------- Toast (level up, etc.) ---------- */
+
+#toast {
+  position: fixed;
+  top: 22%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: clamp(10px, 2vh, 18px) clamp(20px, 5vw, 40px);
+  background: rgba(255, 214, 64, 0.95);
+  color: #3a2c00;
+  border-radius: 16px;
+  border: 3px solid #fff;
+  font-size: clamp(18px, 3.4vh, 32px);
+  font-weight: bold;
+  text-align: center;
+  z-index: 12;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  animation: toast-pop 0.35s ease-out;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@keyframes toast-pop {
+  0%   { transform: translate(-50%, -50%) scale(0.4); opacity: 0; }
+  70%  { transform: translate(-50%, -50%) scale(1.08); }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* ---------- Full-screen overlay panels ---------- */
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  background: radial-gradient(ellipse at center, rgba(26, 34, 51, 0.55) 0%, rgba(10, 14, 24, 0.88) 100%);
+  padding: max(env(safe-area-inset-top, 0px), 12px) max(env(safe-area-inset-right, 0px), 12px)
+           max(env(safe-area-inset-bottom, 0px), 12px) max(env(safe-area-inset-left, 0px), 12px);
+}
+
+.panel {
+  background: linear-gradient(165deg, #fdf6e3 0%, #f2e2bd 100%);
+  border: 4px solid #7a5a2e;
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.8);
+  padding: clamp(18px, 4vh, 36px) clamp(20px, 5vw, 48px);
+  text-align: center;
+  color: #3a2c14;
+  max-width: min(92vw, 520px);
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+
+.title-emoji { font-size: clamp(34px, 7vh, 64px); line-height: 1.1; }
+
+.panel h1 {
+  font-size: clamp(26px, 5.5vh, 48px);
+  color: #2b3c8f;
+  text-shadow: 2px 2px 0 #ffd640;
+  margin: clamp(4px, 1vh, 10px) 0;
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  font-size: clamp(13px, 2vh, 17px);
+  margin-bottom: clamp(10px, 2vh, 18px);
+  color: #5a4a28;
+}
+
+.howto {
+  list-style: none;
+  text-align: left;
+  font-size: clamp(12px, 1.9vh, 16px);
+  margin: 0 auto clamp(12px, 2.4vh, 22px);
+  display: inline-block;
+}
+.howto li { margin: clamp(4px, 1vh, 8px) 0; }
+.key-icons { margin-right: 8px; }
+
+.big-btn {
+  font-family: inherit;
+  font-size: clamp(17px, 3vh, 26px);
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(180deg, #4caf50 0%, #2e7d32 100%);
+  border: 3px solid #1b5e20;
+  border-radius: 999px;
+  padding: clamp(10px, 2vh, 16px) clamp(24px, 6vw, 48px);
+  cursor: pointer;
+  box-shadow: 0 6px 0 #1b5e20, 0 10px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.big-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #1b5e20, 0 4px 8px rgba(0, 0, 0, 0.35);
+}
+
+.hint {
+  margin-top: clamp(8px, 1.6vh, 14px);
+  font-size: clamp(11px, 1.6vh, 14px);
+  color: #8a774d;
+}
+
+.score-row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(24px, 8vw, 64px);
+  margin: clamp(10px, 2vh, 20px) 0;
+}
+.score-row .hud-label { color: #7a5a2e; }
+
+.final-score {
+  font-size: clamp(26px, 5vh, 44px);
+  font-weight: bold;
+  color: #2b3c8f;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact tweaks for short landscape phones */
+@media (max-height: 460px) {
+  .title-emoji { display: none; }
+  .howto li { margin: 2px 0; }
+}

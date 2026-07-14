@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Legal Rush — Lawyer Frogger</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- Heads-up display -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="hud-label">Score</div>
+      <div class="hud-value" id="hud-score">0</div>
+    </div>
+    <div class="hud-center">
+      <div class="hud-label">Level</div>
+      <div class="hud-value" id="hud-level">1</div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-label">Best</div>
+      <div class="hud-value" id="hud-best">0</div>
+    </div>
+  </div>
+  <div id="lives" class="hidden"></div>
+  <button id="mute-btn" aria-label="Toggle sound">🔊</button>
+
+  <div id="toast" class="hidden"></div>
+
+  <!-- Start screen -->
+  <div id="screen-start" class="screen">
+    <div class="panel">
+      <div class="title-emoji">⚖️</div>
+      <h1>Legal Rush</h1>
+      <p class="subtitle">Help Lawyer Larry cross the busy law office and make it to the courtroom!</p>
+      <ul class="howto">
+        <li><span class="key-icons">⬆️⬇️⬅️➡️</span> Arrow keys to hop</li>
+        <li><span class="key-icons">👆</span> Swipe to hop on phones &amp; tablets</li>
+        <li><span class="key-icons">📄💻😠</span> Dodge flying papers, rolling computers,<br>angry clients and rival lawyers!</li>
+        <li><span class="key-icons">☕</span> Ride the mail carts across coffee spills</li>
+      </ul>
+      <button id="btn-start" class="big-btn">▶ Start the Trial!</button>
+      <p class="hint">or press any arrow key</p>
+    </div>
+  </div>
+
+  <!-- Game over screen -->
+  <div id="screen-over" class="screen hidden">
+    <div class="panel">
+      <div class="title-emoji">🧑‍⚖️</div>
+      <h1>Case Closed!</h1>
+      <p class="subtitle" id="over-message">Larry ran out of energy… but every great lawyer tries again!</p>
+      <div class="score-row">
+        <div><div class="hud-label">Your score</div><div class="final-score" id="over-score">0</div></div>
+        <div><div class="hud-label">Best ever</div><div class="final-score" id="over-best">0</div></div>
+      </div>
+      <button id="btn-retry" class="big-btn">🔁 New Case!</button>
+      <p class="hint">or press any arrow key</p>
+    </div>
+  </div>
+
+  <script src="lib/three.min.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
